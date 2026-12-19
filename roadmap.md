@@ -7,4 +7,5 @@
 - [x] Redesign company, collection and tilt-and-turn sections with a calmer image-led presentation; replace motion with an inspiration gallery and verify interactions on different screen sizes.
 - [x] Open inquiries in the visitor's email app addressed to Steve, without database storage.
 - [x] Add the supplied VEKA logo and entrance photo, increase Stesho logo visibility, and highlight contact details and burglar-resistance enquiries; verified at desktop, tablet and phone sizes.
+- [x] Refine the opening typography, photo framing, compact collection and contrasting tilt section; check desktop, tablet and phone presentation.
 - [ ] Replace inspiration imagery with genuine project photos as provided.

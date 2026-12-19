@@ -122,10 +122,10 @@ function Home() {
       <img src={hero} alt="Design inspiration: a garden home with white-framed doors opening onto a bright veranda" width={1920} height={1080} className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center]" fetchPriority="high" />
       <div className="hero-shade absolute inset-0 -z-10" />
       <div className="mx-auto w-full max-w-[1440px] px-6 pb-20 pt-12 md:px-10 lg:py-20 xl:px-16">
-        <div className="animate-rise max-w-xl">
+        <div className="animate-rise max-w-2xl">
           <p className="mb-5 flex items-start gap-3 font-mono text-[10px] uppercase leading-5 text-primary-foreground/85"><span className="mt-2 h-px w-8 shrink-0 bg-accent" />Southern Africa's No 1 uPVC Home Improvement Provider</p>
           <p className="font-display text-2xl font-extrabold uppercase leading-none text-primary-foreground/90 sm:text-3xl">Stesho Global<span className="text-accent">.</span></p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[1.02] sm:text-5xl lg:text-6xl">uPVC Windows, Doors & Rooftrim in Harare</h1>
+          <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">uPVC Windows, Doors &amp; Rooftrim <span className="block text-primary-foreground/75">in Harare.</span></h1>
           <p className="mt-5 text-lg font-medium sm:text-xl">The future is now.</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-primary-foreground/85 sm:text-base">Considered windows. Welcoming doors. uPVC windows and balcony doors systems — manufactured, installed and maintained for the way you live. Proudly Zimbabwean.</p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -141,7 +141,7 @@ function Home() {
 
     <section id="company" className="bg-background py-16 md:py-24">
       <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 md:grid-cols-2 md:gap-16 md:px-10 xl:gap-24 xl:px-16">
-        <figure className="relative">
+        <figure className="architectural-frame relative">
           <img src={livingRoom} alt="Design inspiration: white French doors opening from a sunlit living room to a garden" width={1536} height={1024} loading="lazy" className="aspect-[5/4] w-full object-cover" />
           <figcaption className="mt-3 font-mono text-[9px] uppercase text-muted-foreground">Design inspiration / The art of coming home</figcaption>
         </figure>
@@ -165,10 +165,10 @@ function Home() {
           <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-muted-foreground">A welcoming entrance. A brighter room. A seamless step outside. Find the windows and doors that feel right for your home.</p>
         </div>
         <div className="mb-10 flex flex-wrap justify-center gap-x-4 gap-y-1 sm:gap-x-7" role="group" aria-label="Filter the collection">{["All", "Windows", "Doors", "Glazing"].map(filter => <Button key={filter} variant="ghost" onClick={() => setGalleryFilter(filter)} aria-pressed={galleryFilter === filter} className={`h-11 rounded-none border-b-2 px-2 text-xs hover:bg-transparent hover:text-accent ${galleryFilter === filter ? "border-accent text-accent" : "border-transparent text-muted-foreground"}`}>{filter === "All" ? "All designs" : filter}</Button>)}</div>
-        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:gap-x-12 xl:gap-y-14">
+        <div className="collection-grid grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-3 xl:gap-x-8 xl:gap-y-12">
           {visibleShowcases.map(item => <Button key={item.number} variant="ghost" type="button" onClick={() => setSelected(item)} className="group h-auto min-w-0 flex-col items-stretch justify-start gap-0 whitespace-normal rounded-none p-0 text-left hover:bg-transparent" aria-label={`View ${item.title} image`}>
             <div className="relative w-full overflow-hidden bg-secondary"><img src={item.image} alt={item.alt} width={800} height={600} loading="lazy" className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]" /><span className="absolute bottom-3 left-3 bg-background/95 px-2.5 py-1.5 font-mono text-[9px] font-normal uppercase text-muted-foreground">{item.kind}</span></div>
-            <div className="mt-5 flex items-center justify-between gap-4"><div className="min-w-0"><h3 className="text-xl font-semibold leading-snug text-foreground">{item.title}</h3><p className="mt-2 text-sm font-normal leading-relaxed text-muted-foreground">{item.detail}</p></div><span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-accent transition-colors group-hover:border-accent"><ArrowUpRight /></span></div>
+            <div className="mt-5 flex items-center justify-between gap-4"><div className="min-w-0"><p className="mb-2 font-mono text-[9px] font-normal text-accent">{item.number} / THE COLLECTION</p><h3 className="text-xl font-semibold leading-snug text-foreground">{item.title}</h3><p className="mt-2 text-sm font-normal leading-relaxed text-muted-foreground">{item.detail}</p></div><span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-accent transition-colors group-hover:border-accent"><ArrowUpRight /></span></div>
           </Button>)}
         </div>
         <p className="mt-10 text-center text-xs leading-6 text-muted-foreground">Concept imagery is design inspiration, not completed Stesho Global projects.</p>
@@ -195,7 +195,7 @@ function Home() {
             <h3 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">Burglar resistant.</h3>
             <p className="mt-4 text-lg font-medium">Peace of mind starts at home.</p>
             <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">Ask Steve about burglar-resistant options for your windows and doors, including the locking, glazing and installation choices for your project.</p>
-            <Button asChild variant="architecturalOutline" className="mt-6 h-11 px-5"><a href="mailto:stvshoniwa@yahoo.co.uk?subject=Burglar%20resistance%20enquiry%20%E2%80%94%20Stesho%20Global">Discuss security <ArrowUpRight /></a></Button>
+            <Button asChild variant="architecturalOutline" className="mt-6 h-11 border-foreground/40 px-5 text-foreground hover:bg-foreground hover:text-primary"><a href="mailto:stvshoniwa@yahoo.co.uk?subject=Burglar%20resistance%20enquiry%20%E2%80%94%20Stesho%20Global">Discuss security <ArrowUpRight /></a></Button>
           </div>
         </div>
       </div>
