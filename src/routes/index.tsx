@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Send, MapPin, Mail, Phone, Menu, Wind, Maximize2, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { OpeningVideo } from "@/components/OpeningVideo";
+import openingLoop from "@/assets/stesho-opening-loop.mp4.asset.json";
 import symbol from "@/assets/stesho-symbol.png";
 import hero from "@/assets/stesho-garden-home.jpg";
 import windowDetail from "@/assets/window-detail.jpg";
@@ -120,6 +122,7 @@ function Home() {
 
     <header id="about" className="relative isolate flex min-h-[480px] items-center overflow-hidden text-primary-foreground sm:min-h-[500px] lg:min-h-[560px]">
       <img src={hero} alt="Design inspiration: a garden home with white-framed doors opening onto a bright veranda" width={1920} height={1080} className="absolute inset-0 -z-20 h-full w-full object-cover object-[65%_center]" fetchPriority="high" />
+      <OpeningVideo src={openingLoop.url} poster={hero} />
       <div className="hero-shade absolute inset-0 -z-10" />
       <div className="mx-auto w-full max-w-[1440px] px-6 pb-20 pt-12 md:px-10 lg:py-20 xl:px-16">
         <div className="animate-rise max-w-2xl">

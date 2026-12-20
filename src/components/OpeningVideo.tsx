@@ -12,6 +12,7 @@ export function OpeningVideo({ src, poster }: { src: string; poster: string }) {
     const handleChange = () => {
       if (preference.matches) {
         video.current?.pause();
+        setPlaying(false);
         setEnabled(false);
       }
     };
@@ -49,7 +50,7 @@ export function OpeningVideo({ src, poster }: { src: string; poster: string }) {
       type="button"
       onClick={toggle}
       aria-label={playing ? "Pause background video" : "Play background video"}
-      className="absolute right-6 top-3 flex items-center gap-2 border border-primary-foreground/40 bg-primary/70 px-3 py-2 font-mono text-[10px] uppercase text-primary-foreground transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground md:right-10 xl:right-16"
+      className="absolute right-6 top-3 z-10 flex items-center gap-2 border border-primary-foreground/40 bg-primary/70 px-3 py-2 font-mono text-[10px] uppercase text-primary-foreground transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground md:right-10 xl:right-16"
     >
       {playing ? <Pause className="size-3" /> : <Play className="size-3" />}
       {playing ? "Pause" : "Play"}
